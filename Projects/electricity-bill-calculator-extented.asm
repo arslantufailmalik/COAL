@@ -112,7 +112,7 @@ menu_loop:
     li $v0, 4
     la $a0, prompt_name
     syscall
-    li $v0, 8
+    li $v0, 8  #Read string into a buffer.
     la $a0, name_buf
     li $a1, 63
     syscall
@@ -131,7 +131,7 @@ name_ok:
     li $v0, 4
     la $a0, prompt_id
     syscall
-    li $v0, 5
+    li $v0, 5 #Read integer.
     syscall
     sw $v0, mem_id
 
@@ -140,7 +140,7 @@ type_menu:
     li $v0, 4
     la $a0, menu
     syscall
-    li $v0, 5
+    li $v0, 5 #Read integer.
     syscall
     move $t0, $v0
     beq $t0, 1, set_dom
